@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhya's Accessories - Premium Collection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-primary: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #ff6b9d 100%);
+            --pink-light: #ffeef2;
+            --pink-dark: #c44569;
+            --pink-extra: #ff9ec1;
+            --white: #ffffff;
+            --shadow: 0 20px 40px rgba(255, 107, 157, 0.3);
+            --shadow-hover: 0 30px 60px rgba(255, 107, 157, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .bg-particle {
+            position: absolute;
+            background: var(--pink-primary);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            color: var(--pink-dark);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--pink-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px rgba(255,107,157,0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255,107,157,0.8)); }
+        }
+
+        /* BG Changer */
+        .bg-changer {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1001;
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .bg-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .bg-btn.active {
+            transform: scale(1.2);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(255,107,157,0.95), rgba(196,69,105,0.95));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, transparent 20%, rgba(255,255,255,0.2) 50%, transparent 80%),
+                        radial-gradient(circle at 80% 20%, transparent 20%, rgba(255,255,255,0.3) 50%, transparent 80%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+            transform: translateY(0);
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 7vw, 6rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Products */
+        .products {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 5rem;
+            background: var(--pink-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: productSlideIn 0.8s ease forwards;
+        }
+
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.3s; }
+        .product-card:nth-child(5) { animation-delay: 0.4s; }
+        .product-card:nth-child(6) { animation-delay: 0.5s; }
+
+        @keyframes productSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            height: 300px;
+            background: linear-gradient(135deg, var(--pink-light), #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image i {
+            font-size: 5rem;
+            color: var(--pink-dark);
+            transition: all 0.3s;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .product-card:hover .product-image i {
+            transform: scale(1.2) rotate(360deg);
+            color: var(--pink-extra);
+        }
+
+        .product-info {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--pink-dark);
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--pink-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cart-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+            transform: scale(0.7);
+            animation: cartScaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cartScaleIn {
+            to { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bg-changer { display: none; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg" id="animatedBg"></div>
+
+    <!-- BG Changer -->
+    <div class="bg-changer">
+        <button class="bg-btn active" style="background: linear-gradient(135deg, #ff6b9d, #c44569);" onclick="changeBG('pink')"></button>
+        <button class="bg-btn" style="background: linear-gradient(135deg, #a8e6cf, #88d8a3);" onclick="changeBG('green')"></button>
+        <button class="bg-btn" style="background: linear-gradient(135deg, #ffd93d, #ff6b35);" onclick="changeBG('orange')"></button>
+        <button class="bg-btn" style="background: linear-gradient(135deg, #667eea, #764ba2);" onclick="changeBG('purple')"></button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Radhya's Accessories ✨</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>✨ Premium Accessories</h1>
+            <p>Discover exquisite jewelry, watches & fashion accessories with stunning designs</p>
+            <a href="#products" class="btn">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">🔥 Featured Collection</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Dynamic products -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact" style="background: var(--pink-primary); color: white; padding: 120px 0;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">💌 Get In Touch</h2>
+            <form id="contactForm" class="contact-form" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name *" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email *" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Tell us about your dream accessory..." required style="height: 150px;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; background: white; color: var(--pink-dark);">Send Message ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <h3 style="margin-bottom: 2rem;"><i class="fas fa-shopping-bag"></i> Shopping Cart</h3>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal" style="font-size: 2.5rem; font-weight: 800; color: var(--pink-dark); text-align: center; margin: 2rem 0;">$0.00</div>
+            <button class="btn" onclick="checkout()" style="width: 100%; background: var(--pink-primary); color: white; font-size: 1.2rem;">✨ Proceed to Checkout</button>
+            <button onclick="toggleCart()" style="width: 100%; margin-top: 1rem; background: #eee; color: #333; border: none; padding: 16px; border-radius: 25px; font-size: 1.1rem;">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Accessories Data
+        const products = [
+            { id: 1, name: 'Gold Layered Necklace', price: 89.99, icon: 'fa-gem', category: 'necklace' },
+            { id: 2, name: 'Diamond Stud Earrings', price: 129.99, icon: 'fa-gem', category: 'earrings' },
+            { id: 3, name: 'Rose Gold Bracelet', price: 69.99, icon: 'fa-gem', category: 'bracelet' },
+            { id: 4, name: 'Silver Hoop Earrings', price: 49.99, icon: 'fa-gem', category: 'earrings' },
+            { id: 5, name: 'Pearl Choker Necklace', price: 99.99, icon: 'fa-gem', category: 'necklace' },
+            { id: 6, name: 'Luxury Wrist Watch', price: 199.99, icon: 'fa-clock', category: 'watch' },
+            { id: 7, name: 'Crystal Ring Set', price: 79.99, icon: 'fa-ring', category: 'rings' },
+            { id: 8, name: 'Anklet Chain', price: 59.99, icon: 'fa-gem', category: 'anklet' }
+        ];
+
+        let cart = [];
+
+        // Initialize
+        function init() {
+            loadProducts();
+            createAnimatedBG();
+            loadCart();
+            document.body.style.background = 'linear-gradient(135deg, #ffeef2 0%, #fff5f8 100%)';
+        }
+
+        // Dynamic Background Particles
+        function createAnimatedBG() {
+            const bg = document.getElementById('animatedBg');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'bg-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 20 + 10 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                bg.appendChild(particle);
+            }
+        }
+
+        // Background Changer
+        function changeBG(color) {
+            const btns = document.querySelectorAll('.bg-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const gradients = {
+                pink: 'linear-gradient(135deg, #ffeef2 0%, #fff5f8 100%)',
+                green: 'linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%)',
+                orange: 'linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%)',
+                purple: 'linear-gradient(135deg, #f3e8ff 0%, #f0

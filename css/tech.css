@@ -1,0 +1,57 @@
+.top{
+    border:1px solid rgb(12, 12, 78);
+    background-color: rgb(12,12,78);
+    width:1200px;
+    height:50px;
+    display:flex;
+    justify-content: space-between;
+    color:white;
+    padding-top: 25px;
+}
+
+.img{
+      background-image: url(/brownie.jpg);
+    height:400px;
+    width:600px;
+    background-repeat: no-repeat;
+    background-position:center;
+    background-size:1000px ;
+    background-attachment:fix;
+    object-fit: cover;
+    margin: auto;
+    padding-top: 200px;
+}
+.opt{
+    display:flex;
+    justify-content:space-evenly;
+    color:white;
+    width:300px;
+    height:40px;
+    font-weight: 500;
+}.box{
+    width:250px;
+    height:200px;
+    background-color: black;
+    border:1px solid black;
+    text-align: center;
+    opacity:0.5;
+    border-radius:25%;
+    margin-left: 120px;
+    color:white;
+
+}
+.other{
+    border:1px solid rgba(224,211,211,0.954);
+    width:1200px;
+    height:250px;
+    background-color: rgba(224, 211, 211, 0.954);
+}
+.b{
+    border:1px solid white;
+    width:300px;
+    height:150px;
+    background-color:white;
+    border-radius: 15%;
+    margin-top:50px;
+}
+

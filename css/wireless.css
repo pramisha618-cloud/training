@@ -1,0 +1,20 @@
+.wireless{
+     height:550px;
+width:360px;
+border:1px solid rgba(255, 255, 255, 0.877);
+background-color:white;
+margin:auto;
+border-radius:5%;
+}
+.img{
+    
+    margin-left:120px;
+    margin-top:30px;
+    border-radius:10%;
+}
+.head{
+    margin-left: 50px;
+}
+.padding{
+    padding-left: 100px;
+}

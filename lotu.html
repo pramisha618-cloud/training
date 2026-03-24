@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus Collection - Premium Clothing</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #c71585 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            animation: glowPink 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPink {
+            from { text-shadow: 0 0 10px rgba(255, 105, 180, 0.8); }
+            to { text-shadow: 0 0 20px rgba(255, 20, 147, 1), 0 0 30px rgba(255, 105, 180, 0.6); }
+        }
+
+        .logo i {
+            color: #ffc0cb;
+            margin-right: 0.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #fff !important;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+        }
+
+        .nav-menu a:hover {
+            color: #ffc0cb !important;
+            transform: translateY(-3px);
+            text-shadow: 0 0 15px rgba(255, 192, 203, 1);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(90deg, #ff69b4, #ffc0cb);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 3px;
+            box-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #c71585 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffc0cb"/><stop offset="100%" stop-color="%23ff69b4"/></radialGradient></defs><rect fill="url(%23g)" width="1200" height="800" rx="200"/></svg>');
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,192,203,0.3) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: zoomInPink 1.5s ease-out;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+        }
+
+        @keyframes zoomInPink {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.5s both;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffc0cb, #ff69b4, #ff1493);
+            color: white;
+            padding: 18px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            animation: pulsePink 2s infinite;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.8);
+        }
+
+        @keyframes pulsePink {
+            0% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 105, 180, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.6);
+        }
+
+        /* Collections Section */
+        .collections {
+            padding: 120px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: #ff1493 !important;
+            animation: fadeInPink 1.5s ease-out;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+        }
+
+        @keyframes fadeInPink {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .clothes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .clothes-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            animation: cardSlideIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .clothes-card:nth-child(1) { animation-delay: 0.1s; }
+        .clothes-card:nth-child(2) { animation-delay: 0.2s; }
+        .clothes-card:nth-child(3) { animation-delay: 0.3s; }
+        .clothes-card:nth-child(4) { animation-delay: 0.4s; }
+        .clothes-card:nth-child(5) { animation-delay: 0.5s; }
+        .clothes-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .clothes-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.4);
+        }
+
+        .clothes-image {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+
+        .clothes-card:hover .clothes-image {
+            transform: scale(1.1);
+        }
+
+        .clothes-image.one { 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffd1dc 100%);
+            animation: shimmer 3s infinite;
+        }
+        .clothes-image.two { 
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 50%, #ffc0cb 100%);
+            animation: shimmer 3s infinite 0.5s;
+        }
+        .clothes-image.three { 
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #db7093 100%);
+            animation: shimmer 3s infinite 1s;
+        }
+        .clothes-image.four { 
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 50%, #ff69b4 100%);
+            animation: shimmer 3s infinite 1.5s;
+        }
+        .clothes-image.five { 
+            background: linear-gradient(135deg, #ff1493 0%, #c71585 50%, #ff69b4 100%);
+            animation: shimmer 3s infinite 2s;
+        }
+        .clothes-image.six { 
+            background: linear-gradient(135deg, #db7093 0%, #ff69b4 50%, #ffc0cb 100%);
+            animation: shimmer 3s infinite 2.5s;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .clothes-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .clothes-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #ff1493 !important;
+            animation: textPop 0.6s ease-out;
+        }
+
+        @keyframes textPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff69b4 !important;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #c71585);
+            color: white !important;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            text-shadow: 0 0 5px rgba(255, 20, 147, 0.8);
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #c71585 0%, #ff1493 100%);
+            color: #ffc0cb !important;
+            text-align: center;
+            padding: 3rem 2rem 1rem;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: linear-gradient(135deg, #ff69b4, #ff1493);
+                width: 100%;
+                text-align: center;
+                transition: 0.4s;
+                padding: 3rem 0;
+                box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .clothes-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-spa"></i>
+                Lotus Collection
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#women">Women</a></li>
+                <li><a href="#men">Men</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Lotus Collection</h1>
+            <p>✨ Discover Pink Perfection in Every Stitch ✨</p>
+            <a href="#collections" class="cta-button">Shop Now <i class="fas fa-shopping-bag"></i></a>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="collections">
+        <h2 class="section-title">🌸 Featured Collections 🌸</h2>
+        <div class="clothes-grid">
+            <div class="clothes-card">
+                <div class="clothes-image one"></div>
+                <div class="clothes-info">
+                    <h3>Flirty Summer Dress</h3>
+                    <div class="price">$89</div>
+                    <button class="add-to-cart">Add to Cart <i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+            <div class="clothes-card">
+                <div class="clothes-image two"></div>
+                <div class="clothes-info">
+                    <h3>Pink Blush Blouse</h3>
+                    <div class="price">$65</div>
+                    <button class="add-to-cart">Add to Cart <i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+            <div class="clothes-card">
+                <div class="clothes-image three"></div>
+                <div class="clothes-info">
+                    <h3>Rose Linen Shirt

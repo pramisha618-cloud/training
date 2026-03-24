@@ -1,0 +1,16 @@
+.image{
+    background-image: url("/css\ -\ Copy\ \(2\).jpg");
+    height:400px;
+    width:500px;
+    background-repeat: no-repeat;
+    background-position:right top;
+    background-size:1000px ;
+    background-attachment:scroll ;
+    object-fit: cover;
+}
+
+.select{
+    height:400px;
+    width:500px;
+    border:3px solid red;
+}

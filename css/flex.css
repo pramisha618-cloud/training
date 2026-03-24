@@ -1,0 +1,16 @@
+.main{
+     height:500px;
+    width:1000px;
+    border:1px solid black;
+    display:flex;
+    flex-direction:  row-reverse;
+    flex-wrap: wrap;
+    justify-content:space-around;
+}
+.one{
+     height:150px;
+    width: 190px;
+    border:1px solid rgb(212, 20, 20); 
+    margin-top:5px;
+}
+

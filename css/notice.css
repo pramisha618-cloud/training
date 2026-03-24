@@ -1,0 +1,52 @@
+.main{
+    background-color: rgb(239, 148, 239);
+    width:1300px;
+    height:150px;
+    border:1px solid rgb(239, 148, 239);
+    color: white;
+    font-size: medium;
+
+
+}
+p{
+    text-align: center;
+}
+.hu{
+    color: purple;
+      background-color:white;
+    width:1000px;
+    height:35px;
+    border:1px solid white;
+    margin:auto;
+
+}
+p{
+    text-align: center;
+}
+.area{
+     color: purple;
+      background-color:white;
+    width:550px;
+    height:150px;
+    border:2px solid rgb(211, 62, 204);
+    margin:auto;
+    
+
+}
+h2{
+    text-align: center;
+    color: black;
+}
+.imp{
+    color: rgba(11, 11, 11, 0);
+      background-color:rgb(247, 230, 51);
+    width:550px;
+    height:150px;
+    border:2px solid rgba(8, 1, 8, 0.037);
+    margin:auto;
+
+}
+p1{
+color:purple;
+background-color: rgb(65, 217, 251);
+}

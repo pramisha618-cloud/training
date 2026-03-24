@@ -1,0 +1,130 @@
+body{
+    overflow-x: hidden;
+}
+.profile {
+    height: 180px;
+    width: 1250px;
+    border: 1px solid rgb(115, 223, 237);
+    background-color: rgb(115, 223, 237);
+    margin: auto;
+    color: white;
+    text-align: center;
+}
+
+.option {
+    height: 50px;
+    width: 1250px;
+    border: 1px solid rgb(15, 31, 44);
+    background-color: rgb(15, 31, 44);
+    margin: auto;
+    color: white;
+
+}
+
+.option {
+    margin: auto;
+    padding-left: 450px;
+
+}
+
+.hee {
+    padding-right: 100px;
+}
+
+.me {
+    height: 150px;
+    width: 1000px;
+    border: 1px solid black;
+    background-color: white;
+    margin: auto;
+    color: rgb(115, 223, 237);
+    margin-top: 15px;
+
+
+}
+
+
+.skills {
+
+    height: 200px;
+    width: 1000px;
+    border: 1px solid red;
+    background-color: white;
+    margin: auto;
+    display: flex;
+    margin-top: 15px;
+
+    justify-content: space-around;
+
+}
+
+.heading {
+    color: rgb(115, 223, 237);
+    text-align: start;
+     
+}
+
+.one {
+    height: 50px;
+    width: 50px;
+    border: 1px solid rgb(115, 223, 237);
+    margin-bottom: 150px;
+    background-color: rgb(115, 223, 237);
+    ;
+}
+.container{
+    height: 100px;
+    width: 800px;
+    border: 1px solid rgb(245, 245, 245);
+    background-color: rgba(255, 192, 203, 0.975);
+    margin-top: 55px;
+    display: flex;
+    justify-content: space-around;
+}
+.holdingContent{
+    border: 1px solid rgba(245, 245, 245, 0.934);
+    width: 150px;
+    height: 40px;
+    margin-top: 20px;
+    border-radius: 15px;
+    background-color: aqua;
+}
+.main{
+    height: 300px;
+    width: 1000px;
+    border: 1px solid red;
+      margin-top:20px;
+      margin:auto;
+
+}
+.black{
+    color:black
+}
+.main{
+    margin-top:20px;
+    background-color: whitesmoke;
+}
+.project{
+    background-color: rgba(222, 203, 203, 0.162);
+    border-radius: 20px;
+    border: 1px solid whitesmoke;
+    width: 900px;
+    height: 300px;
+    margin-left: 90px;
+    margin-top: 30px;
+    text-align: right 30px;
+}
+.tablebg{
+    
+    background-color: rgb(22, 160, 114) ;
+    color: white;
+}
+.tb{
+    height: 70%;
+    width: 90%;
+    margin-top: 30px;
+    margin-left: 50px;
+}
+h2{
+    color: rgb(81, 211, 216);
+}

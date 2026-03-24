@@ -1,0 +1,47 @@
+.div{
+height:630px;
+width:300px;
+border:1px solid rgba(255, 255, 255, 0.89);
+background-color:rgba(255, 255, 255, 0.89);
+margin:auto;
+border-radius:5%;
+}
+.sq{
+    height:180px;
+width:295px;
+border:1px solid rgba(255, 255, 255, 0.89);
+background-color:rgba(255, 255, 255, 0.89);
+margin:auto;
+border-radius:5%;
+
+
+}
+.c{
+    height:100px;
+    width:100px;
+    background-color: rgb(168, 8, 8);
+     border-radius: 50%;
+     border:2px solid rgb(119, 24, 64);
+    
+    margin-top:60px;
+     
+
+}
+.img{
+     width:100px;
+    height:100px;
+    border-radius: 50%;
+}
+.p{
+    margin-left:80px;
+}
+.comment{
+     height:65px;
+width:295px;
+border:1px solid rgba(255, 255, 255, 0.89);
+background-color:rgba(255, 255, 255, 0.89);
+margin:auto;
+
+
+}
+
